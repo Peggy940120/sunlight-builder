@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-日光之湯－森林之浴 Sunlight-Builder V38 Blender 自動串接腳本（CC0 真葉片/PBR 植栽紋理）
+日光之湯－森林之浴 Sunlight-Builder V42 Blender 自動串接腳本（CC0 真葉片/PBR 植栽紋理）
 ==============================================================
 用途：把工作台匯出的「Blender 場景包」（scene.json + site.glb + site.dae）
 自動匯入 Blender，套程序化 PBR 材質、天空/太陽/霧/景觀燈、散佈程序化
@@ -48,7 +48,7 @@ except Exception:  # 在一般 Python 環境（單元測試）時 bpy 不存在
 
 bl_info = {
     "name": "日光之湯 Sunlight-Builder 串接",
-    "author": "Sunlight-Builder V38",
+    "author": "Sunlight-Builder V42",
     "version": (31, 0, 0),
     "blender": (4, 0, 0),
     "location": "View3D > N 面板 > 日光之湯",
@@ -489,7 +489,7 @@ def tree_form_params(form, seed=0):
     base = {
         "broadleaf": dict(trunk_h=0.42, trunk_r=0.055, canopy="blobs", blobs=9,
                           canopy_r=0.34, leaf=(0.24, 0.44, 0.22),
-                          leaf_key="leaf_broad", leaf2_key="forest", cards=14),
+                          leaf_key="leaf_broad", leaf2_key="forest", cards=16),
         "conifer":   dict(trunk_h=0.30, trunk_r=0.050, canopy="cones", blobs=7,
                           canopy_r=0.24, leaf=(0.15, 0.32, 0.18),
                           leaf_key="leaf_needle", leaf2_key="forest", cards=10),
@@ -498,7 +498,7 @@ def tree_form_params(form, seed=0):
                           leaf_key="leaf_needle", leaf2_key="leaf_broad", cards=12),
         "bamboo":    dict(trunk_h=0.92, trunk_r=0.018, canopy="bamboo", blobs=6,
                           canopy_r=0.16, leaf=(0.38, 0.56, 0.26),
-                          leaf_key="leaf_bamboo", leaf2_key="leaf_broad", cards=18),
+                          leaf_key="leaf_bamboo", leaf2_key="leaf_broad", cards=20),
         "shrub":     dict(trunk_h=0.10, trunk_r=0.025, canopy="blobs", blobs=5,
                           canopy_r=0.42, leaf=(0.26, 0.46, 0.23),
                           leaf_key="leaf", leaf2_key="leaf_light", cards=10),
@@ -542,7 +542,7 @@ FLOWER_COLORS = [(0.92, 0.55, 0.65), (0.62, 0.48, 0.86), (0.96, 0.90, 0.78),
                  (0.88, 0.38, 0.38), (0.95, 0.72, 0.80)]
 
 
-def flower_scatter_plan(objects, seed=11, per_m2=7.0, cap=2600):
+def flower_scatter_plan(objects, seed=11, per_m2=9.0, cap=3200):
     """
     草花散佈計畫（純函式）：在花海/花台/草地區物件範圍內產生花點與草叢點。
     回傳 [{x,y,z,color,scale,kind}]，kind=flower|tuft；總量受 cap 控制。
@@ -1240,7 +1240,7 @@ def make_material(key):
     mat = bpy.data.materials.get(name)
     if mat is not None:
         try:
-            if mat.get("sb_complete") and mat.get("sb_version") == 38 \
+            if mat.get("sb_complete") and mat.get("sb_version") == 42 \
                     and (mat.get("sb_detail") or 0) >= 7:
                 return mat
         except Exception:
@@ -1303,7 +1303,7 @@ def make_material(key):
     if _cc0_apply(mat, key):
         try:
             mat["sb_complete"] = True
-            mat["sb_version"] = 38
+            mat["sb_version"] = 42
             mat["sb_detail"] = 7
             mat["sb_cc0"] = True
         except Exception:
@@ -1946,7 +1946,7 @@ def make_material(key):
         bump_chain([(_out(n_mid, "Fac"), 0.30, 0.02)])
     try:
         mat["sb_complete"] = True
-        mat["sb_version"] = 38
+        mat["sb_version"] = 42
         mat["sb_detail"] = 7
     except Exception:
         pass
@@ -2346,7 +2346,7 @@ _LAST_RENDER_FIXES = [[]]     # 最近一次保底修正清單（面板顯示）
 
 # 各預設的保底下限：黃昏保留氛圍但不得全黑；force 時一律白天強保底
 _SAFETY_FLOORS = {
-    "day":       {"sun": 2.7, "world": 0.45, "exposure": -0.55},
+    "day":       {"sun": 2.7, "world": 0.44, "exposure": -0.58},
     "afternoon": {"sun": 2.5, "world": 0.45, "exposure": -0.30},
     "dusk":      {"sun": 1.4, "world": 0.50, "exposure": 0.30},
 }
