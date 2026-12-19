@@ -1,8 +1,8 @@
-// 日光研究秘密基地 Service Worker V57：離線快取＋自動更新
+// 日光研究秘密基地 Service Worker V59：離線快取＋自動更新
 // index/導航 network-first（線上新版立刻拿到，離線才用快取）、
 // version.json network-only（永遠不快取，版本比對才準）、
 // 其他資源 stale-while-revalidate（先給快取、背景更新）。
-const CACHE = 'sunlight-v58';
+const CACHE = 'sunlight-v59';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
