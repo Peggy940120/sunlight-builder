@@ -1,7 +1,7 @@
-// Sunlight V89. Keep other applications and other scopes on this origin untouched.
+// Sunlight V91. Keep other applications and other scopes on this origin untouched.
 const base=self.registration.scope;
 const group='sunlight-builder@'+base+'#';
-const cacheName=group+'89';
+const cacheName=group+'91';
 const absolute=p=>new URL(p,base).href;
 const index=absolute('index.html');
 const staticFiles=['manifest.webmanifest','icon-192.png','icon-512.png'].map(absolute);
