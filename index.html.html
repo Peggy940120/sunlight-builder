@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173b32">
+<title>日光之湯・森林之浴｜大坑日光溫泉會館</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 50 42" width="46" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="25" cy="13" r="9" fill="#bf8545" stroke="none"/><path d="M1 27Q10 11 19 20T37 22L49 14M2 33Q12 25 25 30T48 26M9 38Q16 34 25 37T42 34"/></svg><div>日光之湯・森林之浴<small>SUNLIGHT　／　FOREST BATHS</small></div></div><nav><a href="#plates">設計圖面</a><a href="#views">模型透視</a><button id="wide">全螢幕</button></nav></header>
+<section class="hero"><button class="cover" id="cover" aria-label="播放導覽影片"><img src="p01.jpg" alt="日光溫泉會館的架空木廊"><span class="play">▶</span><i>01:11　／　FULL HD</i></button>
+<div class="intro"><small>臺中大坑　 /　日光溫泉會館</small><h1>從庭園走入森林</h1><p>循著水聲穿過林蔭，沿架空木廊轉入山坡。五座湯池散落在不同高度的樹影之間。</p>
+<button class="gold" id="start">▶　觀看導覽影片</button><button id="enter">自由探索 3D　↗</button>
+<div class="ready"><span id="status">正在載入模型</span>　·　片尾自動進入</div></div></section>
+<section id="plates" class="shelf"><div class="head"><h2>設計圖面</h2><div class="tabs" id="tabs"></div></div><button id="plan"><img src="Masterplan.webp" alt="全區配置" id="map"><i>＋　放大</i></button></section>
+<section id="views" class="shelf"><div class="head"><h2>模型透視</h2><small>21 個視點　／　點圖放大</small></div><div id="grid"></div></section>
+<footer><div>日光之湯・森林之浴　 /　V97　 <a href="index.html" target="_blank">開啟 V91 原版工作台 ↗</a>　 <a href="">開啟 MP4 ↗</a></div>
+<div>Deck the Halls A、Windswept、Morning　/　Kevin MacLeod · incompetech.com · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　配樂經剪輯與音量調整</div></footer>
+</main>
+<section class="overlay" id="tour" hidden>
+<canvas id="world" aria-label="互動三維模型"></canvas>
+<div class="top hud"><button id="home">‹　首頁</button><select id="lens" aria-label="視點"></select><button id="auto">自動走覽</button><button id="more">設定</button></div>
+<div class="side hud" id="side" hidden><button id="reset">重設視角</button><button id="day">切換暮色</button><button id="people">隱藏人物</button><button id="guide">標亮木廊</button><button id="speed">速度 1×</button><button id="quality">畫質・高</button><button id="music">音樂・關</button><button id="full">全螢幕</button><button id="capture">儲存畫面</button></div>
+<div id="pads"><div class="base" id="padMove" aria-label="移動搖桿"><span></span><b>移動</b></div><div class="base" id="padLook" aria-label="視角搖桿"><span></span><b>轉頭</b></div></div>
+<div class="bottom hud"><button id="low">−</button><button id="eye">平視</button><button id="high">＋</button><button id="back">回原位</button></div>
+<div class="tips" id="tips">左桿移動　·　右桿轉頭　·　拖曳看四周</div>
+<div id="loading"><div id="pending">正在準備 3D</div><button id="retry" hidden>重新載入</button><button id="exitwait">回圖面首頁</button></div></section>
+<section class="overlay" id="cinema" hidden>
+<video id="film" controls playsinline preload="metadata" poster="p01.jpg" src=""></video>
+<div class="top hud"><button id="leave">‹　首頁</button><span id="phase"></span><button id="skip">進入 3D　↗</button></div>
+<div id="cap"></div><button id="again" hidden>播放影片</button></section>
+<section class="overlay" id="light" hidden><div class="top hud"><button id="close">‹　返回</button><span id="caption"></span><button id="goto">進入此景</button><a id="orig" target="_blank">原圖 ↗</a></div><div id="frame"><img id="big" alt=""></div><div class="bottom hud"><button id="prev">上一張</button><button id="larger">放大</button><button id="next">下一張</button></div></section>
+<audio id="song" loop src="xmas.mp3" preload="none"></audio>
+<script src="route.js"></script><script src="fflate.js"></script><script src="garden.js"></script><script src="app.js"></script>
+</body></html>
